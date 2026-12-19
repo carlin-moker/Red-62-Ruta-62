@@ -1,4 +1,4 @@
-const RPC_SOBERANO = process.env.CJ_RPC_URL || "http://127.0.0.1:8080";
+const RPC_SOBERANO = process.env.CJ_RPC_URL || "http://127.0.0.1:6262";
 
 async function consultarSlot(rpcUrl, contrato, slot) {
   const endpoint = rpcUrl || RPC_SOBERANO;
