@@ -1,0 +1,4 @@
+respaldos_git/
+node_modules/
+.env
+*.log
