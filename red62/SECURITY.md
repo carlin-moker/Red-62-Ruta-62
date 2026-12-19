@@ -13,7 +13,7 @@ Actualmente se brinda soporte de seguridad activo a las siguientes versiones de 
 | < v1.5  | No        |
 
 ## Reporte de Vulnerabilidades
-Si descubres un fallo de seguridad o una vulnerabilidad potencial en nuestros contratos inteligentes o infraestructura en Base Mainnet, **no la expongas públicamente**. 
+Si descubres un fallo de seguridad o una vulnerabilidad potencial en nuestros contratos inteligentes o infraestructura en Red-62, **no la expongas públicamente**. 
 
 Por favor, sigue este procedimiento para una resolución protegida y constructiva:
 
@@ -23,4 +23,4 @@ Por favor, sigue este procedimiento para una resolución protegida y constructiv
 
 ## Compromiso y Resolución
 * **Discreción:** Nos comprometemos a corregir los fallos de manera interna y coordinada.
-* **Transparencia Finitiva:** Una vez desplegado el parche de seguridad en Base Mainnet mediante el protocolo correspondiente, se dará el crédito constructivo al investigador (si así lo desea), bajo la premisa de dar y ayudar al crecimiento del ecosistema.
+* **Transparencia Finitiva:** Una vez desplegado el parche de seguridad en Red-62 mediante el protocolo correspondiente, se dará el crédito constructivo al investigador (si así lo desea), bajo la premisa de dar y ayudar al crecimiento del ecosistema.

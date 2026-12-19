@@ -1,42 +1,28 @@
-// SPDX-License-Identifier: CosmicGlobal-Sovereign
+// SPDX-License-Identifier: UNLICENSED
 pragma solidity ^0.8.20;
 
-/**
- * @title GobernanzaCJ
- * @dev Contrato de gobernanza para Red-62 / Cosmicjuan.blockchain
- * Token nativo: CJ
- */
-
 contract GobernanzaCJ {
-    address public propietario;
-    mapping(address => uint256) public votos;
-    mapping(string => uint256) public propuestas;
+    address public maestroNodoRed62;
+    mapping(string => uint256) public votosPropuesta;
 
-    event PropuestaCreada(string propuesta);
-    event VotoEmitido(address votante, string propuesta);
-
-    modifier soloPropietario() {
-        require(msg.sender == propietario, "Solo el propietario puede ejecutar esta accion");
+    modifier soloMaestroNodoRed62() {
+        require(msg.sender == maestroNodoRed62, "Solo maestro nodo Red-62");
         _;
     }
 
     constructor() {
-        propietario = msg.sender;
+        maestroNodoRed62 = msg.sender;
     }
 
-    function crearPropuesta(string memory nombre) public soloPropietario {
-        propuestas[nombre] = 0;
-        emit PropuestaCreada(nombre);
+    function crearPropuesta(string memory nombre) external soloMaestroNodoRed62 {
+        votosPropuesta[nombre] = 0;
     }
 
-    function votar(string memory nombre) public {
-        require(propuestas[nombre] >= 0, "Propuesta inexistente");
-        votos[msg.sender]++;
-        propuestas[nombre]++;
-        emit VotoEmitido(msg.sender, nombre);
+    function votar(string memory nombre) external {
+        votosPropuesta[nombre] += 1;
     }
 
-    function obtenerPropuesta(string memory nombre) public view returns (uint256) {
-        return propuestas[nombre];
+    function obtenerPropuesta(string memory nombre) external view returns (uint256) {
+        return votosPropuesta[nombre];
     }
 }

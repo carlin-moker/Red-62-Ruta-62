@@ -1,14 +1,8 @@
-// SPDX-License-Identifier: CosmicGlobal-Sovereign
+// SPDX-License-Identifier: UNLICENSED
 pragma solidity ^0.8.20;
 
-/**
- * @title IdentidadCGL
- * @dev Contrato de identidad y logística en Red-62
- * Token nativo: CGL
- */
-
 contract IdentidadCGL {
-    address public propietario;
+    address public maestroNodoRed62;
 
     struct Identidad {
         string nombre;
@@ -16,37 +10,31 @@ contract IdentidadCGL {
         bool activa;
     }
 
-    mapping(address => Identidad) public identidades;
+    mapping(address => Identidad) private identidades;
 
-    event IdentidadRegistrada(address cuenta, string nombre, string rol);
-    event IdentidadActivada(address cuenta);
-    event IdentidadDesactivada(address cuenta);
-
-    modifier soloPropietario() {
-        require(msg.sender == propietario, "Solo el propietario puede ejecutar esta accion");
+    modifier soloMaestroNodoRed62() {
+        require(msg.sender == maestroNodoRed62, "Solo maestro nodo Red-62");
         _;
     }
 
     constructor() {
-        propietario = msg.sender;
+        maestroNodoRed62 = msg.sender;
     }
 
-    function registrarIdentidad(address cuenta, string memory nombre, string memory rol) public soloPropietario {
+    function registrarIdentidad(address cuenta, string memory nombre, string memory rol) external soloMaestroNodoRed62 {
         identidades[cuenta] = Identidad(nombre, rol, true);
-        emit IdentidadRegistrada(cuenta, nombre, rol);
     }
 
-    function activarIdentidad(address cuenta) public soloPropietario {
+    function activarIdentidad(address cuenta) external soloMaestroNodoRed62 {
         identidades[cuenta].activa = true;
-        emit IdentidadActivada(cuenta);
     }
 
-    function desactivarIdentidad(address cuenta) public soloPropietario {
+    function desactivarIdentidad(address cuenta) external soloMaestroNodoRed62 {
         identidades[cuenta].activa = false;
-        emit IdentidadDesactivada(cuenta);
     }
 
-    function obtenerIdentidad(address cuenta) public view returns (Identidad memory) {
-        return identidades[cuenta];
+    function obtenerIdentidad(address cuenta) external view returns (string memory, string memory, bool) {
+        Identidad memory id = identidades[cuenta];
+        return (id.nombre, id.rol, id.activa);
     }
 }

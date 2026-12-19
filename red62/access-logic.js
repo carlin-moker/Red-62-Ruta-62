@@ -1,14 +1,7 @@
-require('dotenv').config();
-const { ethers } = require('ethers');
-const axios = require('axios');
+const RPC_SOBERANO = process.env.RED62_RPC_URL || "http://127.0.0.1:8080";
 
 async function main() {
-    console.log("Iniciando acceso a Cosmicjuan.blockchain...");
-    // Aquí irá la lógica de conexión al RPC
+  console.log("Iniciando acceso soberano Red-62 en", RPC_SOBERANO);
 }
 
 main().catch(console.error);
-
-
-
-

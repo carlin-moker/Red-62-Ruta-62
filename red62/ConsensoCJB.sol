@@ -1,28 +1,24 @@
-// SPDX-License-Identifier: CosmicGlobal-Sovereign
+// SPDX-License-Identifier: UNLICENSED
 pragma solidity ^0.8.20;
 
 contract ConsensoCJB {
-    address public propietario;
+    address public maestroNodoRed62;
     uint256 public bloquesValidados;
 
-    event BloqueValidado(uint256 indexed id, address indexed validator);
-
-    modifier soloPropietario() {
-        require(msg.sender == propietario, "Acceso restringido: Solo el propietario");
+    modifier soloMaestroNodoRed62() {
+        require(msg.sender == maestroNodoRed62, "Solo maestro nodo Red-62");
         _;
     }
 
     constructor() {
-        propietario = msg.sender;
-        bloquesValidados = 0;
+        maestroNodoRed62 = msg.sender;
     }
 
-    function validarBloque() public soloPropietario {
-        bloquesValidados++;
-        emit BloqueValidado(bloquesValidados, msg.sender);
+    function validarBloque() external soloMaestroNodoRed62 {
+        bloquesValidados += 1;
     }
 
-    function obtenerBloquesValidados() public view returns (uint256) {
+    function obtenerBloquesValidados() external view returns (uint256) {
         return bloquesValidados;
     }
 }

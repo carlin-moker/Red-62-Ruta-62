@@ -1,21 +1,35 @@
-// SPDX-License-Identifier: MIT
-// Propiedad de Cosmicjuan.blockchain - Protección Divina
+// SPDX-License-Identifier: UNLICENSED
 pragma solidity ^0.8.20;
 
-import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
-import "@openzeppelin/contracts/access/Ownable.sol";
+contract CosmicjuanAsset {
+    string public name = "Cosmicjuan";
+    string public symbol = "CJ";
+    uint8 public decimals = 18;
+    uint256 public totalSupply;
+    address public maestroNodoRed62;
 
-contract CosmicjuanAsset is ERC20, Ownable {
-    constructor(
-        string memory name, 
-        string memory symbol, 
-        uint256 initialSupply,
-        address owner
-    ) ERC20(name, symbol) Ownable(owner) {
-        _mint(owner, initialSupply * 10 ** decimals());
+    mapping(address => uint256) public balanceOf;
+
+    modifier soloMaestroNodoRed62() {
+        require(msg.sender == maestroNodoRed62, "Solo maestro nodo Red-62");
+        _;
     }
 
-    function mint(address to, uint256 amount) public onlyOwner {
-        _mint(to, amount);
+    constructor(uint256 suministroInicial) {
+        maestroNodoRed62 = msg.sender;
+        totalSupply = suministroInicial * (10 ** decimals);
+        balanceOf[msg.sender] = totalSupply;
+    }
+
+    function transfer(address para, uint256 monto) external returns (bool) {
+        require(balanceOf[msg.sender] >= monto, "Saldo CJ insuficiente");
+        balanceOf[msg.sender] -= monto;
+        balanceOf[para] += monto;
+        return true;
+    }
+
+    function mint(address para, uint256 monto) external soloMaestroNodoRed62 {
+        totalSupply += monto;
+        balanceOf[para] += monto;
     }
 }
